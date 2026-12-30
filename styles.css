@@ -73,7 +73,7 @@ img { max-width: 100%; display: block; }
 .section--alt { background: var(--surface); }
 /* Sections alternate white / cream automatically, in whatever order they're in */
 main > .section:nth-child(even of .section) { background: var(--surface); }
-.section-head { max-width: 40rem; margin-bottom: clamp(2rem, 4vw, 3rem); display: grid; gap: 1rem; }
+.section-head { max-width: none; margin-bottom: clamp(2rem, 4vw, 3rem); display: grid; gap: 1rem; }
 .muted { color: var(--muted); }
 .stack { display: grid; gap: 1rem; align-content: start; justify-items: start; }
 
