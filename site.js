@@ -17,6 +17,7 @@ const CONFIG = {
     { label: "Home",    href: "index.html" },
     { label: "About",   href: "pages/about.html" },
     { label: "Clients", href: "pages/clients.html" },
+    { label: "Partners", href: "pages/partners.html" },
     { label: "Events",  href: "pages/events.html" },
   ],
   navButton: { label: "Join", href: "pages/join.html" },
