@@ -215,10 +215,16 @@ if (eventGrids.length) {
       ev.querySelector(".event-open").addEventListener("click", () => {
         const title = ev.querySelector("h3").outerHTML.replace("<h3", "<h2").replace("</h3>", "</h2>");
         const meta = ev.querySelector(".event-meta").outerHTML;
+        // No .event-details on this event? Show its full flyer instead.
+        const details = ev.querySelector(".event-details");
+        const flyer = ev.querySelector(".event-open .photo img");
+        const content = details ? details.innerHTML
+          : flyer ? `<img src="${esc(flyer.src)}" alt="${esc(flyer.alt)}" style="max-height:70vh;margin:0 auto">` : "";
+        dialog.classList.toggle("event-dialog--flyer", !details);  // narrower when it's just a flyer
         dialog.innerHTML = `<div class="dialog-inner">
-          <div class="dialog-top"><div class="stack" style="gap:.5rem">${meta}${title}</div>
+          <div class="dialog-top"><div class="stack" style="gap:.5rem">${title}${meta}</div>
             <button class="dialog-close" aria-label="Close">×</button></div>
-          ${ev.querySelector(".event-details").innerHTML}</div>`;
+          ${content}</div>`;
         dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
         dialog.showModal();
       });
